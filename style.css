@@ -1,0 +1,544 @@
+:root {
+    --forest: #2d6a4f;
+    --light-forest: #d8e2dc;
+    --wood: #604d3f;
+    --cream: #f9f7f2;
+    --text: #1b4332;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Georgia', serif; /* Un toque más elegante y artesanal */
+    background-color: var(--cream);
+    color: var(--text);
+}
+
+/* Navbar */
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 8%;
+    background: rgba(255, 255, 255, 0.9);
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+    border-bottom: 1px solid var(--light-forest);
+}
+
+nav .logo { color: var(--forest); font-weight: bold; font-size: 1.4rem; letter-spacing: 2px; }
+.nav-links { display: flex; list-style: none; }
+.nav-links li { margin-left: 25px; }
+.nav-links a { text-decoration: none; color: var(--text); font-size: 0.9rem; font-family: sans-serif; }
+
+.whatsapp-float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #25d366;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    z-index: 2000;
+    transition: 0.3s;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.05);
+    background-color: #128c7e;
+}
+
+@media (max-width: 768px) {
+    .whatsapp-float span { display: none; } /* En móvil solo el icono */
+    .whatsapp-float { padding: 15px; border-radius: 50%; }
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                url('cobalito-garden.jpg'); /* Imagen de vivero/café */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+.hero h1 { font-size: 4rem; font-weight: normal; }
+.tagline { text-transform: uppercase; letter-spacing: 4px; font-size: 0.9rem; display: block; margin-bottom: 10px; }
+
+.btn-forest {
+    margin-top: 20px;
+    padding: 15px 35px;
+    background: var(--forest);
+    color: white;
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 50px;
+    transition: 0.3s;
+}
+
+/* Menú */
+.menu-section { padding: 80px 8%; background: white; }
+.section-title { text-align: center; font-size: 2.5rem; margin-bottom: 10px; color: var(--forest); }
+.menu-lang { text-align: center; font-style: italic; color: #888; margin-bottom: 50px; }
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.menu-category h3 {
+    border-bottom: 2px solid var(--light-forest);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    color: var(--wood);
+    font-size: 1.2rem;
+}
+
+.item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.item span:last-child { font-weight: bold; color: var(--forest); }
+
+/* Footer */
+footer { background: var(--forest); color: white; padding: 60px 8%; }
+.footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+/* --- Estilos Específicos para Panadería --- */
+
+.bakery-highlight {
+    padding: 80px 8%;
+    background-color: #fffaf0; /* Un color crema más cálido, como harina */
+    border-top: 4px solid var(--forest);
+    border-bottom: 4px solid var(--forest);
+    position: relative;
+}
+
+.bakery-highlight::before {
+    content: "🥐"; /* Icono decorativo sutil */
+    position: absolute;
+    top: 20px;
+    right: 50px;
+    font-size: 3rem;
+    opacity: 0.1;
+}
+
+.bakery-highlight h2 {
+    font-size: 2.8rem;
+    color: var(--wood);
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.bakery-highlight p {
+    text-align: center;
+    font-style: italic;
+    color: #8c7851; /* Color café suave */
+    margin-bottom: 40px;
+}
+
+/* Ajuste del Grid dentro de Panadería para que se vea más limpio */
+.bakery-highlight .menu-category {
+    background: transparent;
+    border: 1px solid rgba(45, 106, 79, 0.2);
+    padding: 40px;
+    border-radius: 15px;
+    max-width: 800px;
+    margin: 0 auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+}
+
+/* Animación especial para los ítems de pan */
+.bakery-highlight .item {
+    border-bottom: 1px solid #e0d7c6;
+    padding: 12px 0;
+    transition: transform 0.3s ease;
+}
+
+.bakery-highlight .item:hover {
+    transform: translateX(10px);
+    color: var(--forest);
+}
+
+.bakery-highlight .item span:last-child {
+    background: var(--forest);
+    color: white;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+/* Responsivo para móviles */
+@media (max-width: 768px) {
+    .bakery-highlight h2 { font-size: 2rem; }
+    .bakery-highlight .menu-category { padding: 20px; }
+}
+
+/* Estilos para la sección de Panadería y Collage */
+.bakery-special {
+    padding: 100px 8%;
+    background-color: #fdfbf7;
+}
+
+.bakery-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Dividido en dos partes iguales */
+    gap: 50px;
+    align-items: center;
+}
+
+.bakery-info h2 {
+    font-size: 3rem;
+    color: var(--forest);
+    margin-bottom: 15px;
+}
+
+.bakery-menu-list {
+    margin-top: 30px;
+}
+
+.bakery-menu-list .item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(45, 106, 79, 0.1);
+    font-size: 1.1rem;
+}
+
+.bakery-menu-list .item span:last-child {
+    font-weight: bold;
+    color: var(--forest);
+}
+
+.disponibilidad {
+    margin-top: 20px;
+    font-size: 0.85rem;
+    color: #888;
+}
+
+/* --- ESTILO DEL COLLAGE --- */
+.bakery-collage {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    padding: 20px;
+}
+
+.photo img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transition: transform 0.4s ease;
+}
+
+
+
+/* Efecto de collage desordenado */
+.p1 { transform: rotate(-3deg); margin-top: 20px; }
+.p2 { transform: rotate(2deg); }
+.p3 { transform: rotate(1deg); margin-top: -15px; }
+.p4 { transform: rotate(-2deg); }
+
+.photo:hover img {
+    transform: scale(1.05) rotate(0deg);
+    z-index: 10;
+    cursor: pointer;
+}
+
+/* Responsivo: En móvil las fotos van debajo del texto */
+@media (max-width: 900px) {
+    .bakery-container {
+        grid-template-columns: 1fr;
+    }
+    .bakery-collage {
+        margin-top: 40px;
+    }
+}
+
+/* --- FOOTER ESTILO NEXO DIGITAL --- */
+.main-footer {
+    background-color: #1b4332; /* Verde bosque profundo */
+    color: #f9f7f2;
+    padding: 80px 8% 20px;
+    font-family: sans-serif;
+}
+
+.footer-top {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.2fr;
+    gap: 60px;
+    margin-bottom: 50px;
+}
+
+.footer-column h3 {
+    color: #d4a373;
+    margin-bottom: 25px;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.logo-footer {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #d4a373;
+    margin-bottom: 15px;
+}
+
+.footer-description {
+    line-height: 1.6;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+    opacity: 0.9;
+}
+
+.social-links a {
+    color: #1b4332;
+    background: #d4a373;
+    width: 35px;
+    height: 35px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin-right: 10px;
+    transition: 0.3s;
+    text-decoration: none;
+}
+
+.social-links a:hover {
+    background: #f9f7f2;
+    transform: translateY(-3px);
+}
+
+.contact-item {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.hours-list {
+    list-style: none;
+    font-size: 0.9rem;
+}
+
+.hours-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.map-wrapper {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid rgba(212, 163, 115, 0.3);
+}
+
+/* Barra inferior de créditos */
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+.nexo-credit span {
+    color: #d4a373;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* Responsivo */
+@media (max-width: 900px) {
+    .footer-top {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    .footer-bottom {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+}
+
+/* Galería Instagrameable */
+.instagram-gallery { padding: 80px 8%; background: #fff; }
+.gallery-header { text-align: center; margin-bottom: 40px; }
+.gallery-header span { color: var(--forest); font-weight: bold; letter-spacing: 2px; }
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 200px;
+    gap: 15px;
+}
+.gallery-item { 
+    background-size: cover; 
+    background-position: center; 
+    border-radius: 10px; 
+    transition: 0.5s; 
+}
+.gallery-item:hover { transform: scale(0.98); filter: brightness(0.8); }
+.tall { grid-row: span 2; }
+.wide { grid-column: span 2; }
+
+/* Carrusel de Testimonios */
+.testimonials { background: var(--forest); color: white; padding: 100px 8%; text-align: center; }
+.testimonial-container { max-width: 800px; margin: auto; position: relative; }
+.testimonial-slide { display: none; animation: fadeIn 0.8s; }
+.testimonial-slide.active { display: block; }
+.stars { color: #d4a373; margin-bottom: 20px; font-size: 1.5rem; }
+.testimonial-slide p { font-size: 1.4rem; font-style: italic; margin-bottom: 20px; }
+.testimonial-dots { margin-top: 30px; }
+.dot { height: 10px; width: 10px; background: rgba(255,255,255,0.3); border-radius: 50%; display: inline-block; margin: 0 5px; cursor: pointer; }
+.dot.active { background: #d4a373; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+@media (max-width: 768px) {
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* --- Animación de Entrada (Fade In Up) --- */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Micro-interacciones en Botones --- */
+.btn-forest {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    z-index: 1;
+}
+
+.btn-forest::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0;
+    background: rgba(255,255,255,0.1);
+    transition: all 0.4s ease;
+    z-index: -1;
+}
+
+.btn-forest:hover::after {
+    height: 100%;
+}
+
+/* --- Efecto Parallax Suave para Imágenes --- */
+.gallery-item {
+    overflow: hidden;
+}
+
+.gallery-item:hover {
+    transform: scale(1.03);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+/* --- OPTIMIZACIÓN MÓVIL PREMIUM --- */
+
+@media (max-width: 768px) {
+    /* Navbar: Evita que el logo y enlaces se encimen */
+    nav {
+        padding: 15px 5%;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .nav-links {
+        gap: 10px;
+        font-size: 0.8rem;
+    }
+
+    /* Hero: Ajuste de fuente para que no se desborde */
+    .hero h1 { font-size: 2.5rem !important; }
+
+    /* Panadería: El collage ahora se apila arriba del texto */
+    .bakery-container {
+        grid-template-columns: 1fr !important;
+        padding: 40px 5%;
+    }
+
+    .bakery-collage {
+        order: -1; /* Muestra las fotos primero */
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px;
+    }
+
+    /* Filtros del Menú: Permite deslizar con el dedo */
+    .menu-filters {
+        display: flex;
+        overflow-x: auto;
+        padding: 10px 0;
+        gap: 10px;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .filter-btn {
+        flex: 0 0 auto;
+        padding: 8px 15px;
+        font-size: 0.8rem;
+    }
+
+    /* Menú: Items en columna para que se lea el nombre completo */
+    .menu-item {
+        flex-direction: column;
+        align-items: flex-start !important;
+        border-bottom: 1px solid var(--light-forest);
+        padding: 15px 0;
+    }
+
+    .price {
+        align-self: flex-end;
+        color: var(--forest);
+        font-weight: bold;
+    }
+
+    /* Footer: Una sola columna para que el mapa use todo el ancho */
+    .footer-top {
+        grid-template-columns: 1fr !important;
+        text-align: center;
+        gap: 40px;
+    }
+
+    .social-links { justify-content: center; }
+}
+
+/* Evita el scroll horizontal molesto */
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
